@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextModz LK | Official</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --bg: #050505;
+            --text: #ffffff;
+            --side: rgba(0, 0, 0, 0.9);
+            --grad: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
+        }
+
+        .light-mode {
+            --bg: #f5f7fa;
+            --text: #1a1a1a;
+            --side: rgba(255, 255, 255, 0.95);
+            --grad: linear-gradient(45deg, #e0eafc, #cfdef3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            overflow: hidden;
+            transition: 0.5s ease;
+        }
+
+        /* --- New Smooth Animation Background --- */
+        .bg-layer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--grad);
+            background-size: 400% 400%;
+            animation: flow 15s ease infinite;
+            z-index: -1;
+        }
+
+        @keyframes flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Glows - Bug Fixed */
+        .glow {
+            position: absolute;
+            width: 40vw; height: 40vw;
+            background: radial-gradient(circle, rgba(0, 210, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -1;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(20%, 20%); }
+        }
+
+        /* --- Header / Controls --- */
+        .controls {
+            position: absolute; top: 25px; right: 25px;
+            display: flex; gap: 12px; z-index: 1001;
+        }
+
+        .btn {
+            background: var(--primary); color: #000;
+            border: none; padding: 10px 22px; border-radius: 30px;
+            font-weight: 700; cursor: pointer; font-size: 13px;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 210, 255, 0.5); }
+        .btn:active { transform: scale(0.95); }
+
+        /* --- Main Title (Bug Fixed) --- */
+        .hero {
+            height: 100vh;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 900;
+            line-height: 0.9;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+        }
+
+        /* Glow එක නිසා අකුරු නොපෙනෙන එක මෙතනින් හැදුවා */
+        .hero h1 span {
+            color: var(--primary);
+            text-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+            background: linear-gradient(to bottom, var(--primary), #3a7bd5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            margin-top: 15px; font-weight: 400; letter-spacing: 4px;
+            opacity: 0.8; font-size: 14px;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            position: fixed; top: 0; right: -400px;
+            width: 380px; height: 100%;
+            background: var(--side);
+            backdrop-filter: blur(20px);
+            padding: 80px 40px;
+            transition: 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+            z-index: 1000;
+            border-left: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar.active { right: 0; box-shadow: -15px 0 40px rgba(0,0,0,0.3); }
+
+        .menu-item { margin-bottom: 30px; }
+        .menu-item h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.2rem; }
+        .menu-link {
+            text-decoration: none; color: var(--text);
+            background: rgba(0, 210, 255, 0.1);
+            padding: 12px 20px; border-radius: 12px;
+            display: inline-block; font-weight: 600; width: 100%;
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            transition: 0.3s;
+        }
+
+        .menu-link:hover { background: var(--primary); color: #000; transform: scale(1.02); }
+
+        .close-btn { 
+            position: absolute; top: 25px; right: 25px;
+            background: none; border: none; color: var(--text);
+            font-size: 30px; cursor: pointer;
+        }
+    </style>
+</head>
+<body id="body">
+
+    <div class="bg-layer"></div>
+    <div class="glow"></div>
+
+    <div class="controls">
+        <button class="btn" onclick="toggleMode()">🌓 MODE</button>
+        <button class="btn" onclick="toggleSidebar()">MENU</button>
+    </div>
+
+    <div class="hero" id="hero">
+        <h1>NEXT<br><span>MODZ</span> LK</h1>
+        <p>OFFICIAL GAMING HUB</p>
+    </div>
+
+    <div class="sidebar" id="sidebar">
+        <button class="close-btn" onclick="toggleSidebar()">×</button>
+        <h2 style="margin-bottom: 30px;">OPTIONS</h2>
+        
+        <div class="menu-item">
+            <h3>About Me</h3>
+            <p style="font-size: 14px; opacity: 0.8;">Gaming Mods සහ Tech tutorials සිංහලෙන් ගෙන එන NextModz LK නිල වෙබ් අඩවිය.</p>
+        </div>
+
+        <div class="menu-item">
+            <h3>YouTube</h3>
+            <a href="https://youtube.com/@nextmodzlk?si=oxw2cxysQFlzpQSG" target="_blank" class="menu-link">Subscribe Now</a>
+        </div>
+
+        <div class="menu-item">
+            <h3>Downloads</h3>
+            <a href="#" class="menu-link">Get All Mods</a>
+        </div>
+    </div>
+
+    <script>
+        // Light/Dark Mode Fix
+        function toggleMode() {
+            document.body.classList.toggle('light-mode');
+        }
+
+        // Sidebar Fix
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>
